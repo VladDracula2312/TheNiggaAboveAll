@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#020713">
+  <title>¿Quién sabe más del Nigga? — Cumpleaños de Vlad Preciado</title>
+  <link rel="icon" type="image/svg+xml" href="/img/logo.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <script src="/js/icons.js"></script>
+
+  <style>
+    :root {
+      --surface-base: #020713;
+      --surface-card: #0C1B3D;
+      --surface-card-2: #0D1933;
+      --surface-border: #1E335E;
+      --accent-primary: #286EDD;
+      --accent-glow: #4C90DE;
+      --accent-led: #6CA8E4;
+      --success: #10B981;
+      --error: #EF4444;
+      --podium: #FFBD3E;
+      --text: #F4F8FF;
+      --text-dim: #A9BCD6;
+      --text-mute: #7C94B8;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--surface-base);
+      background-image:
+        radial-gradient(ellipse 70% 50% at 78% 32%, rgba(40, 110, 221, 0.24), transparent 70%),
+        radial-gradient(ellipse 55% 45% at 15% 100%, rgba(255, 189, 62, 0.14), transparent 70%),
+        radial-gradient(rgba(40, 110, 221, 0.14) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 22px 22px;
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid var(--accent-led); outline-offset: 3px; }
+
+    .shell { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 26px; }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 20px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo { width: 44px; height: 44px; border-radius: 50%; overflow: hidden; flex-shrink: 0; box-shadow: 0 0 0 3px rgba(255, 189, 62, 0.28); }
+    .brand-logo img { width: 100%; height: 100%; display: block; }
+    .brand-name { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px; }
+    .brand-sub { font-size: 11px; font-weight: 600; color: var(--text-mute); letter-spacing: 0.06em; text-transform: uppercase; }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      background: var(--surface-card-2);
+      border: 1px solid var(--surface-border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      white-space: nowrap;
+    }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-mute); }
+    .status-pill[data-state="online"] .status-dot { background: var(--success); box-shadow: 0 0 10px var(--success); }
+    .status-pill[data-state="online"] { color: #CFF5E6; }
+    .status-pill[data-state="offline"] .status-dot { background: var(--error); box-shadow: 0 0 10px var(--error); }
+    .status-sep { color: var(--surface-border); }
+    .clock { color: var(--accent-led); font-variant-numeric: tabular-nums; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      align-items: center;
+      gap: 36px;
+      padding: 52px 0 40px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 189, 62, 0.45);
+      background: rgba(255, 189, 62, 0.1);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--podium);
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: clamp(36px, 5.4vw, 66px);
+      line-height: 0.98;
+      letter-spacing: -0.035em;
+    }
+    .hero h1 .accent {
+      display: block;
+      background: linear-gradient(90deg, #FFBD3E 0%, #FFE082 48%, #4C90DE 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .lede {
+      margin-top: 18px;
+      max-width: 530px;
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--text-dim);
+    }
+    .facts { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 28px; }
+    .fact-num { font-family: 'JetBrains Mono', monospace; font-size: 26px; font-weight: 800; color: var(--text); }
+    .fact-lbl { font-size: 12px; font-weight: 600; color: var(--text-mute); margin-top: 2px; }
+
+    /* Visual hero orb with 4 Kahoot nodes */
+    .orb-stage { position: relative; width: min(100%, 340px); aspect-ratio: 1; margin-left: auto; }
+    .orb-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .orb-ring .ticks { stroke: var(--surface-border); }
+    .orb-ring .track { stroke: rgba(30, 51, 94, 0.7); }
+    .orb-ring .arc { stroke: var(--podium); stroke-linecap: round; filter: drop-shadow(0 0 8px rgba(255, 189, 62, 0.6)); animation: arc-spin 11s linear infinite; }
+    @keyframes arc-spin { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -1131; } }
+
+    .orb {
+      position: absolute;
+      inset: 17%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: radial-gradient(circle at 35% 30%, #3B7FE6 0%, #1C56C4 42%, #0A2F86 76%, #071E57 100%);
+      box-shadow:
+        0 30px 60px -20px rgba(4, 55, 166, 0.9),
+        0 0 0 10px rgba(12, 27, 61, 0.92),
+        0 0 0 11px var(--surface-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+    }
+    .orb-shapes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .orb-chip {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.8);
+      animation: float-chip 3.6s ease-in-out infinite;
+    }
+    .orb-chip.a { background: #E21B3C; animation-delay: 0s; }
+    .orb-chip.b { background: #1368CE; animation-delay: 0.45s; }
+    .orb-chip.c { background: #D89E00; animation-delay: 0.9s; }
+    .orb-chip.d { background: #26890C; animation-delay: 1.35s; }
+    @keyframes float-chip { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    .orb-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 800; letter-spacing: 0.2em; color: rgba(255, 255, 255, 0.88); margin-top: 4px; }
+
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+    .section-head h2 { font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-dim); }
+    .hint { font-size: 12px; color: var(--text-mute); }
+    kbd {
+      display: inline-grid;
+      place-items: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 6px;
+      border: 1px solid var(--surface-border);
+      border-bottom-width: 2px;
+      background: var(--surface-card-2);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-led);
+    }
+
+    .roles { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 18px; padding-bottom: 40px; }
+    .role {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 255px;
+      padding: 24px;
+      border-radius: 26px;
+      background: linear-gradient(180deg, var(--surface-card) 0%, var(--surface-card-2) 100%);
+      border: 1px solid var(--surface-border);
+      transition: transform 240ms var(--ease), border-color 240ms var(--ease), box-shadow 240ms var(--ease);
+    }
+    .role:hover { transform: translateY(-4px); border-color: rgba(76, 144, 222, 0.6); box-shadow: 0 24px 48px -24px rgba(4, 55, 166, 0.85); }
+    .role--primary {
+      background: linear-gradient(155deg, #3479E6 0%, #286EDD 40%, #0A3FB0 100%);
+      border-color: rgba(180, 215, 255, 0.4);
+    }
+    .role-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: auto; }
+    .role-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 16px; background: rgba(40, 110, 221, 0.14); border: 1px solid rgba(76, 144, 222, 0.3); color: var(--accent-led); }
+    .role--primary .role-icon { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.3); color: #fff; }
+    .role--gold .role-icon { background: rgba(255, 189, 62, 0.14); border-color: rgba(255, 189, 62, 0.4); color: var(--podium); }
+    .role--primary kbd { background: rgba(2, 7, 19, 0.25); border-color: rgba(255, 255, 255, 0.3); color: #fff; }
+    .role-tag { display: inline-block; margin-top: 22px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-mute); }
+    .role--primary .role-tag { color: rgba(235, 245, 255, 0.85); }
+    .role h3 { margin-top: 6px; font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; line-height: 1.1; }
+    .role p { margin-top: 8px; font-size: 14px; line-height: 1.5; color: var(--text-dim); }
+    .role--primary p { color: rgba(235, 245, 255, 0.9); }
+
+    .role-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 20px;
+      padding: 12px 12px 12px 18px;
+      border-radius: 9999px;
+      font-size: 14px;
+      font-weight: 700;
+      background: rgba(40, 110, 221, 0.14);
+      border: 1px solid rgba(76, 144, 222, 0.35);
+      color: var(--text);
+    }
+    .role-cta .arrow { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--accent-primary); color: #fff; }
+    .role--primary .role-cta { background: #fff; border-color: #fff; color: #0A2F86; }
+    .role--gold .role-cta .arrow { background: var(--podium); color: #2A1A00; }
+    .role-cta::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+
+    .footer { margin-top: auto; border-top: 1px solid rgba(30, 51, 94, 0.6); }
+    .footer .shell { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; padding-top: 16px; padding-bottom: 20px; font-size: 12px; color: var(--text-mute); }
+    .legend { display: flex; flex-wrap: wrap; gap: 14px; }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; padding-top: 28px; gap: 24px; }
+      .orb-stage { width: min(64vw, 250px); margin: 0 auto; grid-row: 1; }
+      .roles { grid-template-columns: 1fr 1fr; }
+      .role--primary { grid-column: 1 / -1; min-height: 0; }
+    }
+    @media (max-width: 640px) {
+      .shell { padding: 0 16px; }
+      .brand-sub, .status-sep, .clock, .hint, .role kbd { display: none; }
+      .roles { grid-template-columns: 1fr; }
+      .role { min-height: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="shell topbar">
+    <div class="brand">
+      <div class="brand-logo"><img src="/img/logo.svg" alt="Logo Vlad Preciado"></div>
+      <div>
+        <div class="brand-name">¿Quién sabe más del Nigga?</div>
+        <div class="brand-sub">Especial Cumpleaños · Vlad Preciado</div>
+      </div>
+    </div>
+    <div class="status-pill" id="statusPill" data-state="checking" role="status" aria-live="polite">
+      <span class="status-dot"></span>
+      <span id="statusText">Conectando…</span>
+      <span class="status-sep">|</span>
+      <span class="clock" id="clock">--:--:--</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Edición Cumpleaños · Vlad Preciado</span>
+        <h1>
+          ¿Quién sabe más
+          <span class="accent">del Nigga?</span>
+        </h1>
+        <p class="lede">
+          Trivia interactiva estilo Kahoot con <strong>20 preguntas continuas</strong> en tiempo real. Pon tu apodo desde el celular, responde rápido y súbete al podio.
+        </p>
+        <div class="facts">
+          <div><div class="fact-num">20</div><div class="fact-lbl">Preguntas continuas</div></div>
+          <div><div class="fact-num">25s</div><div class="fact-lbl">Por pregunta</div></div>
+          <div><div class="fact-num">1000</div><div class="fact-lbl">Pts máx. por velocidad</div></div>
+        </div>
+      </div>
+
+      <div class="orb-stage" aria-hidden="true">
+        <svg class="orb-ring" viewBox="0 0 400 400">
+          <circle class="ticks" cx="200" cy="200" r="192" fill="none" stroke-width="5" stroke-dasharray="1.5 18.6"></circle>
+          <circle class="track" cx="200" cy="200" r="180" fill="none" stroke-width="3"></circle>
+          <circle class="arc" cx="200" cy="200" r="180" fill="none" stroke-width="4" stroke-dasharray="180 951"></circle>
+        </svg>
+        <div class="orb">
+          <div class="orb-shapes">
+            <span class="orb-chip a" data-icon="shapeA"></span>
+            <span class="orb-chip b" data-icon="shapeB"></span>
+            <span class="orb-chip c" data-icon="shapeC"></span>
+            <span class="orb-chip d" data-icon="shapeD"></span>
+          </div>
+          <span class="orb-label">20 PREGUNTAS</span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="rolesTitle">
+      <div class="section-head">
+        <h2 id="rolesTitle">Elige cómo entrar</h2>
+        <span class="hint">Atajos <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></span>
+      </div>
+
+      <div class="roles">
+        <article class="role role--primary">
+          <div class="role-top">
+            <span class="role-icon" data-icon="smartphone"></span>
+            <kbd>1</kbd>
+          </div>
+          <span class="role-tag">Invitados · Móvil</span>
+          <h3>Unirme a jugar</h3>
+          <p>Elige tu apodo (máx. 16 caracteres) y responde desde tu celular en vivo.</p>
+          <a href="/play" class="role-cta" data-key="1">
+            Entrar al juego
+            <span class="arrow" data-icon="chevronRight"></span>
+          </a>
+        </article>
+
+        <article class="role">
+          <div class="role-top">
+            <span class="role-icon" data-icon="screen"></span>
+            <kbd>2</kbd>
+          </div>
+          <span class="role-tag">TV · Proyector</span>
+          <h3>Pantalla de Proyección</h3>
+          <p>Sala en vivo, preguntas, barra de votos y podio final animado.</p>
+          <a href="/display" class="role-cta" data-key="2">
+            Abrir proyección
+            <span class="arrow" data-icon="chevronRight"></span>
+          </a>
+        </article>
+
+        <article class="role role--gold">
+          <div class="role-top">
+            <span class="role-icon" data-icon="shield"></span>
+            <kbd>3</kbd>
+          </div>
+          <span class="role-tag">Anfitrión · Control</span>
+          <h3>Panel de Moderador</h3>
+          <p>Controla las 20 preguntas, el cronómetro, jugadores y el podio final.</p>
+          <a href="/admin" class="role-cta" data-key="3">
+            Abrir panel
+            <span class="arrow" data-icon="chevronRight"></span>
+          </a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell">
+      <div class="legend">
+        <span><i style="background:#E21B3C;"></i>Opción A</span>
+        <span><i style="background:#1368CE;"></i>Opción B</span>
+        <span><i style="background:#D89E00;"></i>Opción C</span>
+        <span><i style="background:#26890C;"></i>Opción D</span>
+      </div>
+      <span>¿Quién sabe más del Nigga? · Cumpleaños de Vlad Preciado</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      if (window.Icons) {
+        document.querySelectorAll('[data-icon]').forEach((el) => {
+          const fn = Icons[el.dataset.icon];
+          if (fn) el.innerHTML = fn('');
+        });
+      }
+
+      const clock = document.getElementById('clock');
+      const tick = () => { clock.textContent = new Date().toLocaleTimeString('es-CO', { hour12: false }); };
+      tick();
+      setInterval(tick, 1000);
+
+      const pill = document.getElementById('statusPill');
+      const text = document.getElementById('statusText');
+      const setState = (state, label) => { pill.dataset.state = state; text.textContent = label; };
+
+      const check = async () => {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 4500);
+        try {
+          const res = await fetch('/api/config?ping=' + Date.now(), { cache: 'no-store', signal: ctrl.signal });
+          if (res.ok) setState('online', 'En línea');
+          else setState('offline', 'Sin conexión');
+        } catch (e) {
+          setState('offline', 'Sin conexión');
+        } finally {
+          clearTimeout(t);
+        }
+      };
+      check();
+      setInterval(check, 20000);
+
+      document.addEventListener('keydown', (e) => {
+        if (['INPUT', 'TEXTAREA'].includes((e.target && e.target.tagName) || '')) return;
+        const link = document.querySelector(`.role-cta[data-key="${e.key}"]`);
+        if (link) window.location.href = link.getAttribute('href');
+      });
+    })();
+  </script>
+</body>
+</html>

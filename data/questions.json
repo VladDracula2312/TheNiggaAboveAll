@@ -1,0 +1,187 @@
+{
+  "title": "¿Quién sabe más del Nigga?",
+  "hostName": "Vlad Preciado",
+  "defaultTimeLimit": 25,
+  "questions": [
+    {
+      "id": "q-1",
+      "number": 1,
+      "title": "Pregunta 1",
+      "statement": "¿Con quién fui a ver Epic en el cine de la plazuela?",
+      "options": ["Ana", "Jero", "Carlypro", "Mariana"],
+      "correctOption": "A",
+      "timeLimit": 25
+    },
+    {
+      "id": "q-2",
+      "number": 2,
+      "title": "Pregunta 2",
+      "statement": "¿Cuál fue mi corte más alto en autómatas?",
+      "options": ["Primer corte", "Segundo corte", "Tercer corte", "Empate entre 2do y 3er corte"],
+      "correctOption": "C",
+      "timeLimit": 25
+    },
+    {
+      "id": "q-3",
+      "number": 3,
+      "title": "Pregunta 3",
+      "statement": "¿Con quién quise matricular originalmente Física Moderna Laboratorio?",
+      "options": ["Luis Cortés", "Santiago Cortés", "Javier Trujillo", "Julio Arrieta"],
+      "correctOption": "B",
+      "timeLimit": 25
+    },
+    {
+      "id": "q-4",
+      "number": 4,
+      "title": "Pregunta 4",
+      "statement": "¿Después de cuál parcial fue que tuve mi primer parche con Luz?",
+      "options": ["Teoría de Autómatas", "Física Moderna", "Ecuaciones Diferenciales", "Electrónica"],
+      "correctOption": "D",
+      "timeLimit": 25
+    },
+    {
+      "id": "q-5",
+      "number": 5,
+      "title": "Pregunta 5",
+      "statement": "¿En qué semestre entré junto a Daniel al concejo?",
+      "options": ["25-1", "26-1", "26-2", "25-2"],
+      "correctOption": "B",
+      "timeLimit": 25
+    },
+    {
+      "id": "q-6",
+      "number": 6,
+      "title": "Pregunta 6",
+      "statement": "¿A quién conocí en el Yasui de este año?",
+      "options": ["Magdaniel", "Kagamine", "Linda", "Ángelo / isótopo"],
+      "correctOption": "D",
+      "timeLimit": 25
+    },
+    {
+      "id": "q-7",
+      "number": 7,
+      "title": "Pregunta 7",
+      "statement": "¿Quién me acompañó en el Yasui?",
+      "options": ["Mariana", "Anthony", "Ana", "Carlypro"],
+      "correctOption": "B",
+      "timeLimit": 25
+    },
+    {
+      "id": "q-8",
+      "number": 8,
+      "title": "Pregunta 8",
+      "statement": "¿Quién me eliminó en el torneo de Smash de la U?",
+      "options": ["Carlypro", "Kamolo", "Salom", "Kagamine"],
+      "correctOption": "A",
+      "timeLimit": 25
+    },
+    {
+      "id": "q-9",
+      "number": 9,
+      "title": "Pregunta 9",
+      "statement": "¿Con quién de estos di clase en pos nocturno?",
+      "options": ["Orly", "Femboy", "Primera", "La mujer de Anthony (NW)"],
+      "correctOption": "C",
+      "timeLimit": 25
+    },
+    {
+      "id": "q-10",
+      "number": 10,
+      "title": "Pregunta 10",
+      "statement": "¿Cuál de estos partidos de la decepción Colombia me vi con Luz?",
+      "options": ["vs R.D. Congo", "vs Portugal", "vs Uzbekistán", "vs Suiza"],
+      "correctOption": "D",
+      "timeLimit": 25
+    },
+    {
+      "id": "q-11",
+      "number": 11,
+      "title": "Pregunta 11",
+      "statement": "¿A quién de estos fui amigo primero?",
+      "options": ["Primera", "Gigi", "Ángela", "Linda"],
+      "correctOption": "A",
+      "timeLimit": 25
+    },
+    {
+      "id": "q-12",
+      "number": 12,
+      "title": "Pregunta 12",
+      "statement": "¿Cuál de estos me ha hecho coger más rabia?",
+      "options": ["Femboy en electro lab", "Padilla en simulación", "Grau en S.O.", "Morales en S.O."],
+      "correctOption": "B",
+      "timeLimit": 25
+    },
+    {
+      "id": "q-13",
+      "number": 13,
+      "title": "Pregunta 13",
+      "statement": "¿Cuál profesor fue a decir que me estaba abrazando con Mariana?",
+      "options": ["Tomás Sarmiento", "Luis Tovar", "Víctor Valdelamar", "Dalia Bonilla"],
+      "correctOption": "C",
+      "timeLimit": 25
+    },
+    {
+      "id": "q-14",
+      "number": 14,
+      "title": "Pregunta 14",
+      "statement": "¿Cuál materia me arrepentí de matricular?",
+      "options": ["Base de datos", "Sistemas operativos", "Ecuaciones diferenciales", "Simulación digital"],
+      "correctOption": "D",
+      "timeLimit": 25
+    },
+    {
+      "id": "q-15",
+      "number": 15,
+      "title": "Pregunta 15",
+      "statement": "¿Cuál materia disfruté más?",
+      "options": ["Teoría de autómatas", "Electrónica", "Estructura de datos", "Física moderna"],
+      "correctOption": "A",
+      "timeLimit": 25
+    },
+    {
+      "id": "q-16",
+      "number": 16,
+      "title": "Pregunta 16",
+      "statement": "¿Cuál de estos partidos me dolió más?",
+      "options": ["Inter 4 - 3 Barcelona", "Junior 1 (3) - 1 (4) Atlético Paranaense", "Colombia 0 (3) - 0 (4) Suiza", "Colombia 0 - 1 Argentina"],
+      "correctOption": "A",
+      "timeLimit": 25
+    },
+    {
+      "id": "q-17",
+      "number": 17,
+      "title": "Pregunta 17",
+      "statement": "Para mí, ¿qué ha sido más difícil?",
+      "options": ["Farewell en Celeste", "Shitty Firework en Geometry", "5to panteón en Hollow", "100% en Super Mario 3D World"],
+      "correctOption": "B",
+      "timeLimit": 25
+    },
+    {
+      "id": "q-18",
+      "number": 18,
+      "title": "Pregunta 18",
+      "statement": "¿Cuál fue el primer crochet que mandé a hacer con Luz?",
+      "options": ["Un gato", "Gallade", "Deku", "Bakugo"],
+      "correctOption": "D",
+      "timeLimit": 25
+    },
+    {
+      "id": "q-19",
+      "number": 19,
+      "title": "Pregunta 19",
+      "statement": "¿Cuál es mi comida favorita?",
+      "options": ["Moccachino", "Brownies", "Mr Tea", "Pasta Carbonara"],
+      "correctOption": "D",
+      "timeLimit": 25
+    },
+    {
+      "id": "q-20",
+      "number": 20,
+      "title": "Pregunta 20",
+      "statement": "¿Cuántas carreras no gané en el torneo de Yasui de las 16 que jugué?",
+      "options": ["3", "2", "1", "4"],
+      "correctOption": "C",
+      "timeLimit": 25
+    }
+  ]
+}

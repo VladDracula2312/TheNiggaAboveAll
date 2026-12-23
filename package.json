@@ -1,0 +1,33 @@
+{
+  "name": "quien-sabe-mas-del-nigga",
+  "version": "1.0.0",
+  "description": "Trivia interactiva estilo Kahoot de 20 preguntas continuas para el cumpleaños de Vlad Preciado.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test_system.js",
+    "build": "echo 'Static assets ready'",
+    "vercel-build": "echo 'Vercel build ready'"
+  },
+  "keywords": [
+    "kahoot",
+    "trivia",
+    "cumpleanos",
+    "realtime",
+    "vercel",
+    "socket.io"
+  ],
+  "author": "Vlad Preciado",
+  "license": "ISC",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.1"
+  }
+}

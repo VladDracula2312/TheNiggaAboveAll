@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0" name="viewport"/>
+  <meta name="theme-color" content="#020713"/>
+  <link rel="icon" type="image/svg+xml" href="/img/logo.svg"/>
+  <title>Jugar — ¿Quién sabe más del Nigga?</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet"/>
+
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="/js/icons.js"></script>
+  <script src="/js/config.js"></script>
+
+  <style>
+    :root {
+      --bg-base: #020713;
+      --surface-card: rgba(12, 27, 61, 0.78);
+      --surface-sunken: rgba(7, 18, 42, 0.8);
+      --border: rgba(108, 168, 228, 0.28);
+      --accent: #286EDD;
+      --accent-led: #6CA8E4;
+      --success: #10B981;
+      --error: #EF4444;
+      --warning: #F5B43C;
+      --podium: #FFBD3E;
+      --opt-a: #E21B3C; --opt-a-dark: #A5112A;
+      --opt-b: #1368CE; --opt-b-dark: #0B4690;
+      --opt-c: #D89E00; --opt-c-dark: #9B7100;
+      --opt-d: #26890C; --opt-d-dark: #195D07;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    button { font-family: inherit; color: inherit; touch-action: manipulation; }
+
+    body {
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 50% 8%, rgba(40, 110, 221, 0.26) 0%, transparent 55%),
+        radial-gradient(circle at 80% 92%, rgba(255, 189, 62, 0.14) 0%, transparent 60%),
+        radial-gradient(rgba(108, 168, 228, 0.08) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+      color: #F4F8FF;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 14px 14px;
+      overflow-x: hidden;
+    }
+
+    .wrap { width: 100%; max-width: 600px; flex: 1; display: flex; flex-direction: column; gap: 12px; }
+
+    /* Header */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-card);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      padding: 8px 16px 8px 10px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    }
+    .player-pill { display: flex; align-items: center; gap: 10px; background: none; border: none; text-align: left; cursor: pointer; min-width: 0; }
+    .avatar-dot {
+      width: 34px; height: 34px; border-radius: 50%;
+      display: grid; place-items: center; flex-shrink: 0;
+      font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: 15px;
+      background: var(--accent); color: #fff;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35);
+    }
+    .player-meta { min-width: 0; }
+    .player-name { font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 185px; }
+    .player-sub { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #A9BCD6; font-weight: 600; }
+    .conn-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success); display: inline-block; }
+    .conn-dot.is-off { background: var(--error); }
+
+    .score-box { text-align: right; flex-shrink: 0; }
+    .score-lbl { font-size: 9.5px; font-weight: 700; color: var(--accent-led); letter-spacing: 0.1em; text-transform: uppercase; }
+    .score-val { font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 800; color: #fff; }
+
+    /* Cards */
+    .card {
+      background: var(--surface-card);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px 20px;
+      box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.85);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Join Screen */
+    .join-card { margin: auto 0; text-align: center; padding: 34px 24px 28px; }
+    .join-logo { width: 76px; height: 76px; margin: 0 auto 6px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 4px rgba(255, 189, 62, 0.3); }
+    .join-logo img { width: 100%; height: 100%; display: block; }
+    .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--podium); }
+    .join-title { font-family: 'Space Grotesk', sans-serif; font-size: 27px; font-weight: 800; line-height: 1.08; }
+    .join-sub { font-size: 14px; color: #A9BCD6; }
+
+    .join-form { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; text-align: left; }
+    .input-row { position: relative; }
+    .nick-input {
+      width: 100%;
+      height: 54px;
+      padding: 0 64px 0 18px;
+      border-radius: 16px;
+      border: 2px solid rgba(108, 168, 228, 0.45);
+      background: var(--surface-sunken);
+      color: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      outline: none;
+      transition: border-color 180ms, box-shadow 180ms;
+    }
+    .nick-input:focus { border-color: var(--podium); box-shadow: 0 0 0 4px rgba(255, 189, 62, 0.16); }
+    .nick-counter {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: #7C94B8;
+      pointer-events: none;
+    }
+    .nick-counter.is-full { color: var(--podium); }
+
+    .btn-primary {
+      width: 100%;
+      min-height: 52px;
+      border-radius: 9999px;
+      border: none;
+      background: linear-gradient(135deg, #FFBD3E, #F59E0B);
+      color: #2A1A00;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 14px 28px -12px rgba(255, 189, 62, 0.75);
+      transition: transform 120ms var(--ease);
+    }
+    .btn-primary:active:not(:disabled) { transform: scale(0.98); }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .msg-box {
+      display: none;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      color: #FCA5A5;
+    }
+    .msg-box.is-info { background: rgba(40, 110, 221, 0.16); border-color: rgba(108, 168, 228, 0.5); color: #BFDBFE; }
+    .msg-box.is-visible { display: block; }
+
+    /* Lobby */
+    .lobby-card { text-align: center; align-items: center; padding: 30px 20px; }
+    .lobby-avatar {
+      width: 72px; height: 72px; border-radius: 50%;
+      display: grid; place-items: center;
+      font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 800; color: #fff;
+      border: 3px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 0 30px rgba(40, 110, 221, 0.5);
+    }
+    .lobby-title { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 800; }
+    .lobby-sub { font-size: 14px; color: #A9BCD6; max-width: 340px; line-height: 1.45; }
+    .waiting-pulse {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 14px; border-radius: 9999px;
+      background: rgba(40, 110, 221, 0.18); border: 1px solid rgba(108, 168, 228, 0.45);
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: var(--accent-led);
+    }
+    .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-led); animation: blink 1.2s ease-in-out infinite; }
+    @keyframes blink { 50% { opacity: 0.25; } }
+    .chips-wrap { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; width: 100%; margin-top: 6px; max-height: 140px; overflow-y: auto; }
+    .mini-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 10px; border-radius: 9999px;
+      background: var(--surface-sunken); border: 1px solid var(--border);
+      font-size: 12px; font-weight: 600;
+    }
+    .mini-chip i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+    /* Question stage */
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 16px;
+    }
+    .q-progress { font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 800; color: #fff; }
+    .q-progress span { color: var(--accent-led); font-family: 'JetBrains Mono', monospace; }
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: 9999px;
+      background: var(--surface-sunken); border: 1px solid rgba(108, 168, 228, 0.45);
+      font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 800; color: var(--accent-led);
+    }
+    .timer-pill.urgent { border-color: var(--error); color: var(--error); background: rgba(239, 68, 68, 0.16); animation: blink 0.65s infinite; }
+
+    .q-statement-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 18px;
+      text-align: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.32;
+    }
+
+    /* 4 big Kahoot tap buttons */
+    .kahoot-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      flex: 1;
+    }
+    @media (max-width: 480px) {
+      .kahoot-grid { grid-template-columns: 1fr; gap: 10px; }
+    }
+    .k-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-height: 82px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      border-bottom-width: 5px;
+      color: #fff;
+      text-align: left;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.25;
+      cursor: pointer;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      transition: transform 120ms var(--ease), opacity 220ms, box-shadow 220ms, border-color 220ms;
+    }
+    .k-btn.opt-a { background: linear-gradient(180deg, var(--opt-a), var(--opt-a-dark)); }
+    .k-btn.opt-b { background: linear-gradient(180deg, var(--opt-b), var(--opt-b-dark)); }
+    .k-btn.opt-c { background: linear-gradient(180deg, var(--opt-c), var(--opt-c-dark)); }
+    .k-btn.opt-d { background: linear-gradient(180deg, var(--opt-d), var(--opt-d-dark)); }
+    .k-btn:active:not(:disabled) { transform: scale(0.97) translateY(2px); }
+    .k-btn:disabled { cursor: default; }
+
+    .k-shape {
+      width: 38px; height: 38px; border-radius: 11px;
+      background: rgba(0, 0, 0, 0.24);
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .k-text { flex: 1; overflow-wrap: anywhere; }
+    .k-btn.is-picked { border-color: #fff; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.45), 0 12px 28px rgba(0, 0, 0, 0.6); }
+    .k-btn.is-dimmed { opacity: 0.36; filter: saturate(0.5); }
+    .k-btn.is-correct { border-color: #6EE7B7; opacity: 1 !important; filter: none !important; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.55), 0 14px 28px rgba(16, 185, 129, 0.4); }
+    .k-btn.is-wrong { border-color: #FCA5A5; opacity: 0.85 !important; }
+
+    /* Feedback banner */
+    .result-banner {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      border: 1.5px solid;
+    }
+    .result-banner.is-visible { display: flex; }
+    .rb-icon { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 18px; flex-shrink: 0; }
+    .rb-title { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 800; }
+    .rb-sub { font-size: 12.5px; color: #E2E8F0; margin-top: 2px; }
+    .result-banner.is-sent { border-color: var(--accent-led); background: rgba(40, 110, 221, 0.22); }
+    .result-banner.is-sent .rb-icon { background: var(--accent); color: #fff; }
+    .result-banner.is-correct { border-color: var(--success); background: rgba(16, 185, 129, 0.2); }
+    .result-banner.is-correct .rb-icon { background: var(--success); color: #032A1D; }
+    .result-banner.is-correct .rb-title { color: #6EE7B7; }
+    .result-banner.is-wrong { border-color: var(--error); background: rgba(239, 68, 68, 0.18); }
+    .result-banner.is-wrong .rb-icon { background: var(--error); color: #fff; }
+    .result-banner.is-wrong .rb-title { color: #FCA5A5; }
+    .result-banner.is-miss { border-color: var(--warning); background: rgba(245, 180, 60, 0.16); }
+    .result-banner.is-miss .rb-icon { background: var(--warning); color: #2A1A00; }
+
+    /* Rankings & Info & Help */
+    .pos-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 14px; border-radius: 14px;
+      background: var(--surface-sunken); border: 1px solid var(--border);
+    }
+    .pos-row.is-me { border-color: var(--podium); background: rgba(255, 189, 62, 0.12); }
+    .pos-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .pos-rank { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 800; color: var(--accent-led); width: 28px; }
+    .pos-row.is-first .pos-rank { color: var(--podium); }
+    .pos-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .pos-name { font-size: 14px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pos-score { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 800; }
+
+    .info-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 12px 14px; border-radius: 12px;
+      background: var(--surface-sunken); border: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+    .info-row span { color: #A9BCD6; }
+    .btn-danger-outline {
+      width: 100%; min-height: 46px; border-radius: 9999px;
+      border: 1px solid rgba(239, 68, 68, 0.55); background: rgba(239, 68, 68, 0.12);
+      color: #FCA5A5; font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+    .help-steps { display: flex; flex-direction: column; gap: 10px; counter-reset: st; list-style: none; }
+    .help-steps li { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 1.45; color: #D7E3F4; }
+    .help-steps li::before {
+      counter-increment: st; content: counter(st);
+      width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
+      display: grid; place-items: center;
+      background: rgba(40, 110, 221, 0.22); border: 1px solid rgba(108, 168, 228, 0.5);
+      color: var(--accent-led); font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 800;
+    }
+
+    /* Final summary */
+    .final-medal { color: var(--podium); margin: 0 auto; }
+    .final-rank { font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 800; color: var(--podium); }
+    .final-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+    .stat-tile { background: var(--surface-sunken); border: 1px solid var(--border); border-radius: 16px; padding: 14px; text-align: center; }
+    .stat-tile strong { display: block; font-family: 'JetBrains Mono', monospace; font-size: 22px; color: #fff; }
+    .stat-tile span { font-size: 11px; color: #A9BCD6; text-transform: uppercase; letter-spacing: 0.08em; }
+
+    /* Bottom nav */
+    .tab-bar {
+      display: flex; justify-content: space-around; align-items: center;
+      background: #0b1429; border: 1px solid #192b52;
+      border-radius: 9999px; padding: 4px 8px;
+      margin-top: auto;
+    }
+    .tab-item {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      min-width: 66px; min-height: 48px; padding: 4px 10px;
+      border-radius: 14px; background: none; border: none;
+      color: #7C94B8; font-size: 10.5px; font-weight: 600; cursor: pointer;
+    }
+    .tab-item.active { color: var(--accent-led); background: rgba(40, 110, 221, 0.16); }
+    .tab-item svg { stroke: currentColor; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- TOP BAR (hidden on join screen) -->
+    <header class="top-bar" id="topBar" style="display: none;">
+      <button type="button" class="player-pill" id="btnOpenProfile" aria-label="Ver mi perfil">
+        <span class="avatar-dot" id="headerAvatar">?</span>
+        <span class="player-meta">
+          <span class="player-name" id="headerName">Jugador</span>
+          <span class="player-sub">
+            <span class="conn-dot" id="connDot"></span>
+            <span id="headerRank">En sala</span>
+          </span>
+        </span>
+      </button>
+      <div class="score-box">
+        <div class="score-lbl">Puntaje</div>
+        <div class="score-val" id="headerScore">0 pts</div>
+      </div>
+    </header>
+
+    <!-- 1. LOGIN / NICKNAME SCREEN -->
+    <section class="card join-card" id="joinScreen">
+      <div class="join-logo"><img src="/img/logo.svg" alt="VP"></div>
+      <span class="eyebrow">Cumpleaños de Vlad Preciado</span>
+      <h1 class="join-title">¿Quién sabe más del Nigga?</h1>
+      <p class="join-sub">Escribe tu nombre o apodo (máximo 16 caracteres) para unirte a las 20 preguntas.</p>
+
+      <form class="join-form" id="joinForm" novalidate>
+        <div class="input-row">
+          <input
+            type="text"
+            id="inputNickname"
+            class="nick-input"
+            maxlength="16"
+            placeholder="Tu apodo…"
+            autocomplete="off"
+            autocapitalize="words"
+            required
+          />
+          <span class="nick-counter" id="nicknameCounter">0/16</span>
+        </div>
+
+        <div class="msg-box" id="joinError" role="alert"></div>
+
+        <button type="submit" class="btn-primary" id="btnJoinGame">¡Entrar al juego!</button>
+      </form>
+    </section>
+
+    <!-- 2. LOBBY / WAITING SCREEN -->
+    <section class="card lobby-card" id="lobbyScreen" style="display: none;">
+      <div class="lobby-avatar" id="lobbyAvatar">?</div>
+      <h2 class="lobby-title" id="lobbyGreeting">¡Ya estás dentro!</h2>
+      <p class="lobby-sub" id="lobbySub">Esperando a que Vlad lance la siguiente pregunta…</p>
+      <div class="waiting-pulse"><span class="pulse-dot"></span><span id="lobbyCount">0 jugadores en la sala</span></div>
+      <div class="chips-wrap" id="lobbyPlayersChips"></div>
+    </section>
+
+    <!-- 3. ACTIVE / ENDED QUESTION SCREEN -->
+    <section id="questionScreen" style="display: none; flex-direction: column; gap: 12px; flex: 1;">
+      <div class="q-header">
+        <div class="q-progress">Pregunta <span id="qNumber">1</span> / <span id="qTotal">20</span></div>
+        <div class="timer-pill" id="qTimerPill"><span id="qTimerText">00:25</span></div>
+      </div>
+
+      <div class="q-statement-card" id="qStatement">Cargando pregunta…</div>
+
+      <div class="result-banner" id="resultBanner" role="status" aria-live="polite">
+        <div class="rb-icon" id="rbIcon">✓</div>
+        <div>
+          <div class="rb-title" id="rbTitle">Respuesta enviada</div>
+          <div class="rb-sub" id="rbSub"></div>
+        </div>
+      </div>
+
+      <div class="kahoot-grid" id="optionsGrid">
+        <button type="button" class="k-btn opt-a" data-letter="A" id="btnOptA">
+          <span class="k-shape" data-icon="shapeA"></span>
+          <span class="k-text" id="textOptA">Opción A</span>
+        </button>
+        <button type="button" class="k-btn opt-b" data-letter="B" id="btnOptB">
+          <span class="k-shape" data-icon="shapeB"></span>
+          <span class="k-text" id="textOptB">Opción B</span>
+        </button>
+        <button type="button" class="k-btn opt-c" data-letter="C" id="btnOptC">
+          <span class="k-shape" data-icon="shapeC"></span>
+          <span class="k-text" id="textOptC">Opción C</span>
+        </button>
+        <button type="button" class="k-btn opt-d" data-letter="D" id="btnOptD">
+          <span class="k-shape" data-icon="shapeD"></span>
+          <span class="k-text" id="textOptD">Opción D</span>
+        </button>
+      </div>
+
+      <div class="msg-box" id="inlineMsg" role="alert"></div>
+    </section>
+
+    <!-- 4. FINAL PODIUM PERSONAL SUMMARY -->
+    <section class="card" id="finalScreen" style="display: none; text-align: center; align-items: center;">
+      <div class="final-medal" id="finalMedalIcon"></div>
+      <span class="eyebrow">¡Fin de la trivia!</span>
+      <div class="final-rank" id="finalRankText">¡Quedaste en #1!</div>
+      <div class="final-stats">
+        <div class="stat-tile"><strong id="finalScore">0</strong><span>Puntos totales</span></div>
+        <div class="stat-tile"><strong id="finalCorrect">0 / 20</strong><span>Correctas</span></div>
+      </div>
+      <div style="width: 100%; display: flex; flex-direction: column; gap: 8px; margin-top: 6px;" id="finalTopList"></div>
+    </section>
+
+    <!-- 5. RANKING TAB -->
+    <section class="card" id="positionsScreen" style="display: none;">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 800;">Ranking en vivo</h2>
+        <span class="eyebrow" id="posSubtitle" style="color: #6CA8E4;">Pregunta 1/20</span>
+      </div>
+      <div id="positionsList" style="display: flex; flex-direction: column; gap: 8px;"></div>
+    </section>
+
+    <!-- 6. PROFILE TAB -->
+    <section class="card" id="profileScreen" style="display: none;">
+      <div>
+        <span class="eyebrow" style="color: #6CA8E4;">Tu perfil</span>
+        <h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 800;" id="profName">Jugador</h2>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <div class="info-row"><span>Puntaje total</span><strong id="profScore">0 pts</strong></div>
+        <div class="info-row"><span>Posición actual</span><strong id="profRank">—</strong></div>
+        <div class="info-row"><span>Respuestas correctas</span><strong id="profCorrect">0 / 20</strong></div>
+        <div class="info-row"><span>Racha actual</span><strong id="profStreak">0</strong></div>
+        <div class="info-row"><span>Conexión</span><strong id="profConn">En línea</strong></div>
+      </div>
+      <button type="button" class="btn-danger-outline" id="btnLeaveGame">Salir / cambiar nombre</button>
+    </section>
+
+    <!-- 7. HELP TAB -->
+    <section class="card" id="helpScreen" style="display: none;">
+      <div>
+        <span class="eyebrow" style="color: #6CA8E4;">Cómo se juega</span>
+        <h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 800;">Reglas de la trivia</h2>
+      </div>
+      <ol class="help-steps">
+        <li>Son <strong>20 preguntas continuas</strong> sobre Vlad Preciado, sin rondas ni eliminaciones.</li>
+        <li>Cada pregunta dura <strong>25 segundos</strong>. Toca una sola vez tu respuesta (A, B, C o D) para enviarla.</li>
+        <li>Cada acierto vale <strong>500 pts base</strong> más hasta <strong>500 pts extra por velocidad</strong>.</li>
+        <li>Al terminar el tiempo (o cuando todos respondan), se revela la correcta y los puntos al instante.</li>
+        <li>Si se te recarga la página, vuelves a entrar automático con tu mismo puntaje.</li>
+      </ol>
+    </section>
+
+    <!-- BOTTOM TAB BAR -->
+    <nav class="tab-bar" id="tabBar" style="display: none;" aria-label="Navegación">
+      <button type="button" class="tab-item active" data-tab="play">
+        <svg width="18" height="18" fill="none" stroke-width="2" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+        <span>Jugar</span>
+      </button>
+      <button type="button" class="tab-item" data-tab="positions">
+        <svg width="18" height="18" fill="none" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+        <span>Ranking</span>
+      </button>
+      <button type="button" class="tab-item" data-tab="profile">
+        <svg width="18" height="18" fill="none" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c0-4 4-6 8-6s8 2 8 6"></path></svg>
+        <span>Perfil</span>
+      </button>
+      <button type="button" class="tab-item" data-tab="help">
+        <svg width="18" height="18" fill="none" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        <span>Ayuda</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="/js/team.js"></script>
+</body>
+</html>

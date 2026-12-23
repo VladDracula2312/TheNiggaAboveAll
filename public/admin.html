@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#020713">
+  <title>Moderador — ¿Quién sabe más del Nigga?</title>
+  <link rel="icon" type="image/svg+xml" href="/img/logo.svg">
+
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="/js/icons.js"></script>
+  <script src="/js/config.js"></script>
+
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+  <!-- ADMIN LOGIN MODAL -->
+  <div id="adminLoginModal" class="auth-modal-backdrop">
+    <div class="denim-card auth-card">
+      <div class="logo-avatar" style="width: 66px; height: 66px;">
+        <img src="/img/logo.svg" alt="VP">
+      </div>
+      <span class="eyebrow" style="color: var(--podium);">Panel de anfitrión</span>
+      <h2>Moderador · Vlad Preciado</h2>
+      <p>Ingresa la contraseña para controlar las 20 preguntas y el podio.</p>
+
+      <form id="adminLoginForm">
+        <label for="inputAdminPassword" class="field-label">Contraseña</label>
+        <input type="password" id="inputAdminPassword" class="field" placeholder="Contraseña (defecto: Vlad2026)" required autocomplete="current-password" style="text-align:center;border-radius:9999px;">
+        <div id="adminLoginError" class="form-error" role="alert"></div>
+        <button type="submit" id="btnSubmitAdminAuth" class="role-action-btn btn-glow-amber">Entrar al panel</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- QUESTION EDITOR MODAL -->
+  <div id="questionEditorModal" class="auth-modal-backdrop" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+    <form id="questionEditorForm" class="denim-card editor-card" novalidate>
+      <header class="editor-head">
+        <div>
+          <span class="eyebrow">Banco de preguntas</span>
+          <h2 id="editorTitle">Editar pregunta</h2>
+        </div>
+        <button type="button" class="btn-icon" id="btnCloseEditor" aria-label="Cerrar">✕</button>
+      </header>
+
+      <div class="editor-body">
+        <div class="form-row">
+          <label for="editorStatement" class="field-label">Enunciado <span class="req">*</span></label>
+          <textarea id="editorStatement" class="field" rows="3" maxlength="400" required></textarea>
+        </div>
+
+        <div class="form-row">
+          <label for="editorTimeLimit" class="field-label">Tiempo (segundos, 5–120)</label>
+          <input type="number" id="editorTimeLimit" class="field mono" min="5" max="120" value="25">
+        </div>
+
+        <fieldset class="form-row">
+          <legend class="field-label">Opciones (marca la correcta) <span class="req">*</span></legend>
+          <div class="opt-grid">
+            <div class="opt-row"><input type="radio" name="editorCorrect" value="A" id="editorCorrectA"><label for="editorOptA" class="opt-letter opt-a">A</label><input type="text" id="editorOptA" class="field" maxlength="160"></div>
+            <div class="opt-row"><input type="radio" name="editorCorrect" value="B" id="editorCorrectB"><label for="editorOptB" class="opt-letter opt-b">B</label><input type="text" id="editorOptB" class="field" maxlength="160"></div>
+            <div class="opt-row"><input type="radio" name="editorCorrect" value="C" id="editorCorrectC"><label for="editorOptC" class="opt-letter opt-c">C</label><input type="text" id="editorOptC" class="field" maxlength="160"></div>
+            <div class="opt-row"><input type="radio" name="editorCorrect" value="D" id="editorCorrectD"><label for="editorOptD" class="opt-letter opt-d">D</label><input type="text" id="editorOptD" class="field" maxlength="160"></div>
+          </div>
+        </fieldset>
+
+        <div id="editorError" class="form-error" role="alert"></div>
+      </div>
+
+      <footer class="editor-foot">
+        <button type="button" id="btnCancelEditor" class="admin-ctrl-btn">Cancelar</button>
+        <button type="submit" id="btnSaveQuestion" class="role-action-btn btn-glow-blue">Guardar pregunta</button>
+      </footer>
+    </form>
+  </div>
+
+  <!-- CONFIRM / RESET MODAL -->
+  <div id="confirmModal" class="auth-modal-backdrop" style="display:none;" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="denim-card confirm-card">
+      <h2 id="confirmTitle">Confirmar acción</h2>
+      <p id="confirmDesc"></p>
+      <div id="confirmError" class="form-error" role="alert"></div>
+      <div class="editor-foot" id="confirmActions"></div>
+    </div>
+  </div>
+
+  <div id="adminToast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- TOP ADMIN BAR -->
+  <header class="admin-header-bar">
+    <div class="admin-header-left">
+      <div class="logo-avatar-sm"><img src="/img/logo.svg" alt="VP"></div>
+      <div>
+        <h1 class="admin-header-title">Panel de Moderador · Vlad Preciado</h1>
+        <p class="admin-header-round-badge" id="adminHeaderStatus">Pregunta 1 / 20 · 0 jugadores</p>
+      </div>
+    </div>
+
+    <div class="admin-header-actions">
+      <span class="badge-pill badge-warn" id="storageWarnBadge" style="display:none;" title="En Vercel, conecta Upstash Redis desde Storage para persistencia compartida.">Memoria local</span>
+      <a href="/display" target="_blank" class="admin-top-action-btn">
+        <span id="screenIconSlot"></span>
+        <span>Proyección</span>
+      </a>
+      <a href="/play" target="_blank" class="admin-top-action-btn">
+        <span id="phoneIconSlot"></span>
+        <span>Jugador</span>
+      </a>
+      <button type="button" id="btnResetGame" class="admin-top-action-btn btn-reset-style">
+        <span id="resetIconSlot"></span>
+        <span>Reiniciar</span>
+      </button>
+      <button type="button" id="btnLogoutAdmin" class="admin-top-action-btn btn-logout-style">Salir</button>
+    </div>
+  </header>
+
+  <!-- 3-COLUMN LAYOUT -->
+  <main class="admin-layout-grid">
+
+    <!-- COLUMN 1: 20 CONTINUOUS QUESTIONS -->
+    <section class="admin-card">
+      <div class="admin-row-head">
+        <div class="admin-card-title"><span>Banco de Preguntas</span></div>
+        <span class="mono muted" style="font-size:11px;" id="bankCount">0 / 20</span>
+      </div>
+      <button type="button" id="btnNewQuestion" class="btn-add">
+        <span id="plusIconSlot"></span>
+        <span>Nueva pregunta</span>
+      </button>
+      <div id="questionsListContainer" class="questions-list"></div>
+    </section>
+
+    <!-- COLUMN 2: PREVIEW & CONTROLS -->
+    <section class="admin-card">
+      <div class="admin-row-head">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="badge-pill badge-round" id="previewQNumber">Pregunta 1 / 20</span>
+          <span class="mono muted" style="font-size:12px;font-weight:700;" id="previewQTime">25s</span>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button type="button" id="btnEditQuestion" class="btn-ghost"><span id="editIconSlot"></span>Editar</button>
+          <button type="button" id="btnDeleteQuestion" class="btn-ghost is-danger"><span id="trashIconSlot"></span>Eliminar</button>
+        </div>
+      </div>
+
+      <div class="panel-sunken">
+        <h2 id="previewQStatement" class="preview-statement">Selecciona una pregunta…</h2>
+        <div id="previewQOptions" class="preview-options"></div>
+      </div>
+
+      <div style="margin-top:auto;">
+        <div class="admin-clock">
+          <span class="timer-label">Cronómetro</span>
+          <span id="adminTimerClock" class="timer-led-digits">00:25</span>
+          <span id="adminTimerStatus" class="admin-clock-status" role="status" aria-live="polite">En espera</span>
+        </div>
+
+        <div class="admin-action-btn-grid">
+          <button type="button" id="btnLaunchQuestion" class="role-action-btn btn-glow-green">
+            <span id="playIconSlot"></span>
+            <span id="launchText">Iniciar</span>
+          </button>
+          <button type="button" id="btnPauseResume" class="admin-ctrl-btn btn-pause-style">
+            <span id="pauseIconSlot"></span>
+            <span id="pauseResumeText">Pausar</span>
+          </button>
+          <button type="button" id="btnStopQuestion" class="admin-ctrl-btn btn-stop-style">
+            <span id="stopIconSlot"></span>
+            <span>Terminar</span>
+          </button>
+        </div>
+
+        <button type="button" id="btnPrimaryNext" class="role-action-btn btn-glow-blue admin-next-btn">
+          <span id="primaryNextText">Siguiente y lanzar (2 / 20) →</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- COLUMN 3: SUBMISSIONS & PLAYERS -->
+    <section class="admin-card">
+      <div class="admin-row-head">
+        <div class="admin-card-title"><span>Respuestas actuales</span></div>
+        <span class="badge-pill badge-round" id="submissionsCounter">0 / 0</span>
+      </div>
+
+      <div class="queue-box">
+        <div id="submissionsQueueContainer" class="queue-list" aria-live="polite">
+          <span class="empty-note">Esperando respuestas de los jugadores…</span>
+        </div>
+      </div>
+
+      <div class="admin-row-head">
+        <div class="admin-card-title"><span>Jugadores y Ranking</span></div>
+        <button type="button" id="btnToggleLeaderboard" class="btn-ghost">
+          <span id="toggleLeaderboardText">Proyectar ranking</span>
+        </button>
+      </div>
+
+      <div id="adminStandingsList" class="standings">
+        <span class="empty-note">Aún no hay jugadores conectados.</span>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>

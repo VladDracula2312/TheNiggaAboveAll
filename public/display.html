@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#020713">
+  <title>Proyección — ¿Quién sabe más del Nigga?</title>
+  <link rel="icon" type="image/svg+xml" href="/img/logo.svg">
+
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="/js/icons.js"></script>
+  <script src="/js/config.js"></script>
+
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="display-page select-none">
+
+  <!-- TOP DISPLAY HEADER -->
+  <header class="display-header-bar">
+    <div class="display-header-left">
+      <div class="logo-avatar-sm">
+        <img src="/img/logo.svg" alt="VP">
+      </div>
+      <div>
+        <h1 class="display-header-title">¿Quién sabe más del Nigga?</h1>
+        <div class="display-header-badges">
+          <span class="badge-pill badge-live">En vivo</span>
+          <span class="badge-pill badge-round" id="headerProgress">Sala de espera</span>
+          <span class="badge-pill" id="headerPlayersCount">0 Jugadores</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timer-led-box" id="timerContainer">
+      <svg class="timer-ring" viewBox="0 0 64 64" aria-hidden="true">
+        <circle class="track" cx="32" cy="32" r="27" fill="none" stroke-width="5"></circle>
+        <circle class="arc" id="timerArc" cx="32" cy="32" r="27" fill="none" stroke-width="5" stroke-dasharray="169.65" stroke-dashoffset="0"></circle>
+      </svg>
+      <div class="timer-readout">
+        <span class="timer-label">Tiempo</span>
+        <span class="timer-led-digits" id="timerText">00:25</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN STAGE -->
+  <main class="display-main-stage">
+
+    <!-- 1. LOBBY SCREEN -->
+    <section id="lobbyScreen" class="denim-card lobby-card">
+      <div class="logo-avatar">
+        <img src="/img/logo.svg" alt="Vlad Preciado">
+      </div>
+      <span class="eyebrow" style="color: var(--podium);">Especial Cumpleaños · Vlad Preciado</span>
+      <h2 class="display-lobby-title">¿Quién sabe más del Nigga?</h2>
+      <p class="display-lobby-sub">20 preguntas continuas estilo Kahoot. Entra desde tu celular, elige tu apodo (máx. 16 caracteres) y demuestra cuánto conoces a Vlad.</p>
+
+      <div class="join-url-banner">
+        <span class="join-url-label" id="joinIconSlot">Entra en</span>
+        <span class="join-url-value" id="joinUrlValue">/play</span>
+      </div>
+
+      <div class="lobby-panel">
+        <div class="lobby-panel-head">
+          <span class="eyebrow">Jugadores en la sala</span>
+          <span class="badge-pill badge-round" id="lobbyPlayersBadge" role="status" aria-live="polite">0 conectados</span>
+        </div>
+        <div id="lobbyPlayersGrid" class="lobby-players-grid">
+          <span class="empty-note" style="padding: 12px 0;">Esperando que se unan los invitados…</span>
+        </div>
+      </div>
+
+      <div class="waiting-line">
+        <span class="radar"></span>
+        Esperando que Vlad inicie la partida…
+      </div>
+    </section>
+
+    <!-- 2. ACTIVE / ENDED QUESTION SCREEN -->
+    <section id="questionScreen" class="question-wrap" style="display: none;">
+      <div class="question-meta">
+        <span class="ribbon-banner" id="questionRibbon">Pregunta 1 de 20</span>
+        <span class="badge-pill badge-round" id="questionAnsweredPill">0 / 0 respondieron</span>
+      </div>
+
+      <div class="denim-card question-card">
+        <h2 id="questionStatement" class="question-statement">Cargando pregunta…</h2>
+
+        <div id="questionOptionsGrid" class="options-grid">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div id="questionStatusIndicator" class="question-status">
+          Pregunta en curso — Responde desde tu celular
+        </div>
+
+        <div id="questionResultsBreakdown" class="results-breakdown" style="display: none;">
+          <div class="results-breakdown-head">
+            <span id="trophyIconSlot"></span>
+            <span class="eyebrow" style="color: inherit;">Mejores respuestas de esta pregunta</span>
+          </div>
+          <div id="questionPointsGrid" class="results-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. LEADERBOARD / FINAL PODIUM SCREEN -->
+    <section id="resultsScreen" class="denim-card results-card" style="display: none;">
+      <div id="confettiLayer" class="confetti-layer" style="display: none;"></div>
+      <div style="position: relative; z-index: 5;">
+        <span class="eyebrow" id="resultsEyebrow" style="color: var(--podium);">Tabla de posiciones</span>
+        <h2 class="results-title" id="resultsTitle">Ranking Parcial</h2>
+
+        <div id="podiumStage" class="podium-stage" style="display: none;"></div>
+        <div id="leaderboardList" class="leaderboard"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BOTTOM LIVE SUBMISSIONS FEED -->
+  <footer class="live-submissions-bar">
+    <div class="live-submissions-label eyebrow">
+      <span id="footerUsersIconSlot"></span>
+      <span>Respuestas</span>
+    </div>
+    <div id="liveSubmissionsList" class="live-submissions-list">
+      <span class="muted" style="font-size: 13px;">Esperando respuestas…</span>
+    </div>
+  </footer>
+
+  <script src="/js/display.js"></script>
+</body>
+</html>

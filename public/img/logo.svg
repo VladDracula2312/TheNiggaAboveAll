@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="VP Crown Logo">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E4DB7"/>
+      <stop offset="55%" stop-color="#0C1B3D"/>
+      <stop offset="100%" stop-color="#050C1F"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="55%" stop-color="#FFBD3E"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="60" fill="url(#bg)" stroke="url(#gold)" stroke-width="5"/>
+  <circle cx="64" cy="64" r="51" fill="none" stroke="rgba(108,168,228,0.28)" stroke-width="1.5"/>
+  <path d="M40 44 L48 28 L64 40 L80 28 L88 44 Z" fill="url(#gold)" stroke="#92400E" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="48" cy="25" r="3" fill="#FFE082"/>
+  <circle cx="64" cy="22" r="3.5" fill="#FFE082"/>
+  <circle cx="80" cy="25" r="3" fill="#FFE082"/>
+  <text x="64" y="88" text-anchor="middle" font-family="'Space Grotesk', 'Segoe UI', Arial, sans-serif" font-size="42" font-weight="800" letter-spacing="-2" fill="#F4F8FF">VP</text>
+  <rect x="42" y="96" width="44" height="3.5" rx="1.75" fill="url(#gold)"/>
+</svg>
